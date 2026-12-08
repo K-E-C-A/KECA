@@ -5,6 +5,7 @@ import { ConditionalLayout } from "@/components/layout/ConditionalLayout";
 
 export const metadata: Metadata = {
   metadataBase: new URL(SITE_URL),
+  icons: { icon: { url: "/seal.png", type: "image/png", sizes: "256x256" } },
   title: {
     default: "KECA - 한국교육컨설팅협회",
     template: "%s | KECA 한국교육컨설팅협회",

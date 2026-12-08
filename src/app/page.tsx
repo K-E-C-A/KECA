@@ -1,4 +1,5 @@
 import Link from "next/link";
+import Image from "next/image";
 import {
   ArrowRight,
   Cpu,
@@ -10,7 +11,6 @@ import {
   Award,
   GraduationCap,
   ChevronRight,
-  ChevronDown,
 } from "lucide-react";
 import { getPrograms } from "@/lib/content";
 import { CERT_URL, CONTACT_MAILTO } from "@/lib/site";
@@ -49,45 +49,47 @@ export default function HomePage() {
 
   return (
     <>
-      {/* ===== 히어로 — 풀스크린 ===== */}
       <section
-        className="relative min-h-[100vh] flex items-center overflow-hidden -mt-20 hero-gradient"
+        className="relative isolate flex min-h-svh flex-col justify-center overflow-hidden bg-primary-dark pt-[min(50vw,17rem)] pb-12 sm:pt-[min(57vw,17rem)] md:pt-28 md:pb-16"
         aria-label="메인 배너"
       >
-        <div className="hero-glow" />
-        <div className="absolute inset-0 bg-[url('data:image/svg+xml,%3Csvg%20width%3D%2260%22%20height%3D%2260%22%20viewBox%3D%220%200%2060%2060%22%20xmlns%3D%22http%3A//www.w3.org/2000/svg%22%3E%3Cg%20fill%3D%22none%22%3E%3Cg%20fill%3D%22%23ffffff%22%20fill-opacity%3D%220.03%22%3E%3Cpath%20d%3D%22M36%2034v-4h-2v4h-4v2h4v4h2v-4h4v-2h-4zm0-30V0h-2v4h-4v2h4v4h2V6h4V4h-4zM6%2034v-4H4v4H0v2h4v4h2v-4h4v-2H6zM6%204V0H4v4H0v2h4v4h2V6h4V4H6z%22/%3E%3C/g%3E%3C/g%3E%3C/svg%3E')]" />
-        <div className="container-custom relative z-10 pt-20">
+        <div className="home-hero-photo pointer-events-none absolute inset-x-0 top-0 h-[min(96vw,27rem)] md:inset-0 md:h-auto">
+          <Image
+            src="/images/education-hero.webp"
+            alt=""
+            fill
+            loading="eager"
+            fetchPriority="high"
+            className="object-cover object-[78%_35%] md:object-[70%_center]"
+          />
+        </div>
+        <div className="container-custom relative w-full">
           <div className="max-w-3xl">
-            <p className="text-xs font-semibold text-accent tracking-[0.2em] uppercase mb-8 animate-fade-in-up">
+            <p className="mb-4 text-xs font-semibold uppercase tracking-[0.15em] text-accent-light md:mb-8">
               Korea Education Consulting Association
             </p>
-            <h1 className="text-5xl sm:text-6xl lg:text-7xl font-bold text-white leading-[1.1] tracking-tight animate-fade-in-up" style={{ animationDelay: "200ms" }}>
+            <h1 className="break-keep text-5xl font-bold leading-[1.1] tracking-tight text-white sm:text-6xl lg:text-7xl">
               신뢰받는
               <br />
               교육컨설팅 생태계를
               <br />
-              <span className="text-accent">선도합니다</span>
+              <span className="text-accent-light">선도합니다</span>
             </h1>
-            <p className="mt-8 text-lg text-white/50 max-w-lg leading-relaxed font-light animate-fade-in-up" style={{ animationDelay: "400ms" }}>
-              AI와 에듀테크 기반 전문 교육컨설팅으로
-              <br />
-              대한민국 교육의 미래를 만들어갑니다
+            <p className="mt-4 max-w-lg break-keep text-lg leading-relaxed text-white/85 md:mt-8">
+              AI와 에듀테크 기반 전문 교육컨설팅으로 대한민국 교육의 미래를 만들어갑니다
             </p>
-            <div className="flex flex-wrap gap-4 mt-10 animate-fade-in-up" style={{ animationDelay: "600ms" }}>
-              <Link href="/programs" className="btn-primary">
-                교육프로그램 <ArrowRight size={16} />
+            <div className="mt-5 flex flex-wrap items-center gap-3 md:mt-10">
+              <a href={CERT_URL} className="btn-primary !bg-accent-light !px-4 !text-primary-dark hover:!bg-accent focus-visible:outline-accent-light">
+                자격증 발급 <ArrowRight size={16} />
+              </a>
+              <Link href="/programs" className="btn-secondary !border-white/50 !px-4 !text-white hover:!bg-white/10 focus-visible:outline-accent-light">
+                교육프로그램
               </Link>
-              <a href={CONTACT_MAILTO} className="btn-secondary !border-white/20 !text-white hover:!bg-white/10">
+              <a href={CONTACT_MAILTO} className="rounded-full px-4 py-3 text-sm font-semibold text-white hover:bg-white/10 focus-visible:outline-accent-light">
                 교육문의
               </a>
             </div>
           </div>
-        </div>
-
-        {/* 스크롤 인디케이터 */}
-        <div className="absolute bottom-10 left-1/2 -translate-x-1/2 flex flex-col items-center gap-2 text-white/30">
-          <span className="text-[10px] tracking-[0.3em] uppercase">Scroll</span>
-          <ChevronDown size={16} className="animate-bounce-slow" />
         </div>
       </section>
 
@@ -167,7 +169,7 @@ export default function HomePage() {
                         program.thumbnail_url ? "" : `bg-gradient-to-br ${cStyle.gradient}`
                       }`}>
                         {program.thumbnail_url ? (
-                          <img src={program.thumbnail_url} alt={program.title} className="w-full h-full object-cover group-hover:scale-105 transition-transform duration-300" />
+                          <Image src={program.thumbnail_url} alt="" fill className="object-cover group-hover:scale-105 transition-transform duration-300" />
                         ) : (
                           <>
                             <div className="absolute inset-0 bg-[radial-gradient(circle_at_30%_40%,rgba(255,255,255,0.15),transparent_60%)]" />

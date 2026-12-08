@@ -1,6 +1,7 @@
 "use client";
 
 import Link from "next/link";
+import Image from "next/image";
 import { usePathname } from "next/navigation";
 import { useState, useEffect, useRef, useCallback } from "react";
 import { Menu, X, ChevronDown } from "lucide-react";
@@ -64,7 +65,8 @@ export function Header() {
         <div className="container-custom">
           <div className={cn("flex items-center justify-between transition-all duration-300", scrolled && !isTransparent ? "h-16" : "h-20")}>
             {/* 로고 */}
-            <Link href="/" className="flex items-center gap-3">
+            <Link href="/" className="flex items-center gap-2 sm:gap-3">
+              <Image src="/seal.png" alt="" width={40} height={40} className="shrink-0" />
               <span className={cn(
                 "font-extrabold tracking-tight transition-all duration-300",
                 scrolled && !isTransparent ? "text-xl" : "text-2xl",
@@ -73,8 +75,8 @@ export function Header() {
                 KECA
               </span>
               <span className={cn(
-                "hidden sm:block text-[10px] leading-tight border-l pl-3 transition-colors duration-300",
-                isTransparent ? "text-white/60 border-white/20" : "text-text-muted border-border"
+                "hidden sm:block text-2xs leading-tight border-l pl-3 transition-colors duration-300",
+                isTransparent ? "text-white/85 border-white/30" : "text-text-sub border-border"
               )}>
                 한국교육컨설팅협회
               </span>
@@ -137,21 +139,16 @@ export function Header() {
             </nav>
 
             {/* 우측: 자격증 발급 링크 + 모바일 버튼 */}
-            <div className="flex items-center gap-4">
-              <div className={cn(
-                "hidden lg:flex items-center gap-3 text-xs transition-colors duration-300",
-                isTransparent ? "text-white/70" : "text-text-sub"
-              )}>
-                <a
-                  href={CERT_URL}
-                  className={cn(
-                    "px-4 py-2 rounded-full border font-medium transition-colors",
-                    isTransparent ? "border-white/30 text-white hover:bg-white/10" : "border-primary/20 text-primary hover:bg-primary/5"
-                  )}
-                >
-                  자격증 발급
-                </a>
-              </div>
+            <div className="flex items-center gap-1 sm:gap-4">
+              <a
+                href={CERT_URL}
+                className={cn(
+                  "rounded-full border px-3 py-2 text-xs font-medium whitespace-nowrap transition-colors sm:px-4",
+                  isTransparent ? "border-white/50 text-white hover:bg-white/10 focus-visible:outline-accent-light" : "border-primary/20 text-primary hover:bg-primary/5"
+                )}
+              >
+                자격증 발급
+              </a>
 
               <button
                 onClick={() => setMobileOpen(!mobileOpen)}
@@ -160,6 +157,7 @@ export function Header() {
                   isTransparent ? "text-white" : "text-text hover:text-primary"
                 )}
                 aria-label="메뉴"
+                aria-expanded={mobileOpen}
               >
                 {mobileOpen ? <X size={24} /> : <Menu size={24} />}
               </button>
@@ -171,7 +169,7 @@ export function Header() {
       {/* 모바일 네비게이션 */}
       <MobileNav open={mobileOpen} onClose={() => setMobileOpen(false)} />
 
-      {/* 헤더 높이 spacer — 홈은 히어로가 -mt-20으로 겹치므로 불필요 */}
+      {/* 서브페이지 본문과 고정 헤더 사이의 여백 */}
       {!isHome && <div className="h-20" />}
     </>
   );

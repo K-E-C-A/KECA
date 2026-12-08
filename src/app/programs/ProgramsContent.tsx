@@ -2,6 +2,7 @@
 
 import { useState, useEffect } from "react";
 import Link from "next/link";
+import Image from "next/image";
 import { useSearchParams } from "next/navigation";
 import { SubpageHero } from "@/components/layout/SubpageHero";
 import { Cpu, Compass, Briefcase, Users, Target, Shield, Award, BookOpen, Search } from "lucide-react";
@@ -144,13 +145,11 @@ export default function ProgramsContent({ categories, programs }: { categories: 
                         href={`/programs/${program.slug}`}
                         className="group rounded-lg overflow-hidden card-hover bg-white"
                       >
-                        <div className={`aspect-[16/10] flex flex-col items-center justify-center p-6 overflow-hidden ${
-                          program.thumbnail_url
-                            ? "bg-white border border-border"
-                            : `bg-gradient-to-br ${style.gradient}`
+                        <div className={`relative aspect-[16/10] flex flex-col items-center justify-center overflow-hidden ${
+                          program.thumbnail_url ? "bg-surface" : `bg-gradient-to-br ${style.gradient}`
                         }`}>
                           {program.thumbnail_url ? (
-                            <img src={program.thumbnail_url} alt={program.title} className="w-full h-full object-cover group-hover:scale-105 transition-transform duration-300" />
+                            <Image src={program.thumbnail_url} alt="" fill className="object-cover group-hover:scale-105 transition-transform duration-300" />
                           ) : (
                             <>
                               <Icon size={48} className="text-white/80 mb-3 group-hover:scale-110 transition-transform duration-300" />

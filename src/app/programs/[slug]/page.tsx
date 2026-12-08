@@ -1,5 +1,6 @@
 import { notFound } from "next/navigation";
 import Link from "next/link";
+import Image from "next/image";
 import { SubpageHero } from "@/components/layout/SubpageHero";
 import { getProgramBySlug, getPrograms } from "@/lib/content";
 import { CONTACT_MAILTO } from "@/lib/site";
@@ -35,6 +36,12 @@ export default async function ProgramDetailPage({ params }: { params: Promise<{ 
       <section className="py-16 lg:py-20">
         <div className="container-custom">
           <div className="max-w-4xl mx-auto">
+            {program.thumbnail_url && (
+              <div className="relative mb-10 aspect-[16/10] overflow-hidden rounded-xl bg-surface">
+                <Image src={program.thumbnail_url} alt="" fill className="object-cover" />
+              </div>
+            )}
+
             {/* 과정 개요 */}
             <div className="grid sm:grid-cols-3 gap-4 mb-10">
               {program.target_audience && (
