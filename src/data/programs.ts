@@ -10,6 +10,7 @@ export const categories: Category[] = [
     "slug": "ai-edutech",
     "description": "생성형 AI, 업무자동화, 데이터 분석, 콘텐츠 제작, 에듀테크 도구 활용",
     "icon_name": "cpu",
+    "image_url": "/images/programs/ai-data-analysis.webp",
     "sort_order": 1,
     "is_active": true,
     "created_at": "2026-03-01T00:00:00Z"
@@ -20,6 +21,7 @@ export const categories: Category[] = [
     "slug": "career",
     "description": "AI 기반 진로 진단, 대학 입시 컨설팅, 경력개발 컨설팅",
     "icon_name": "compass",
+    "image_url": "/images/programs/ai-career-diagnosis.webp",
     "sort_order": 2,
     "is_active": true,
     "created_at": "2026-03-01T00:00:00Z"
@@ -30,6 +32,7 @@ export const categories: Category[] = [
     "slug": "consulting",
     "description": "교육과정 설계, 교육기관 운영, 교육성과 분석",
     "icon_name": "briefcase",
+    "image_url": "/images/programs/custom-curriculum-design.webp",
     "sort_order": 3,
     "is_active": true,
     "created_at": "2026-03-01T00:00:00Z"
@@ -40,6 +43,7 @@ export const categories: Category[] = [
     "slug": "leadership",
     "description": "교육리더십, 조직활성화, 소통·협업 교육",
     "icon_name": "users",
+    "image_url": "/images/programs/communication-leadership.webp",
     "sort_order": 4,
     "is_active": true,
     "created_at": "2026-03-01T00:00:00Z"
@@ -50,6 +54,7 @@ export const categories: Category[] = [
     "slug": "competency",
     "description": "프레젠테이션, 보고서 작성, 디지털 리터러시, OA 교육",
     "icon_name": "target",
+    "image_url": "/images/programs/business-communication.webp",
     "sort_order": 5,
     "is_active": true,
     "created_at": "2026-03-01T00:00:00Z"
@@ -60,6 +65,7 @@ export const categories: Category[] = [
     "slug": "mandatory",
     "description": "개인정보보호, 직장내 성희롱 예방, 산업안전보건",
     "icon_name": "shield",
+    "image_url": "/images/programs/privacy-protection-edu.webp",
     "sort_order": 6,
     "is_active": true,
     "created_at": "2026-03-01T00:00:00Z"
