@@ -1,4 +1,5 @@
 import type { MenuItem } from "@/types";
+import { CERT_URL } from "./site";
 
 export const mainNavigation: MenuItem[] = [
   {
@@ -44,31 +45,7 @@ export const mainNavigation: MenuItem[] = [
       { label: "자격증 신청안내", href: "/certification/apply" },
       { label: "배출현황", href: "/certification/graduates" },
       { label: "온라인 자격시험", href: "/certification/online-exam" },
+      { label: "자격증 발급", href: CERT_URL },
     ],
-  },
-  {
-    label: "강사진",
-    href: "/instructors",
-  },
-  {
-    label: "강의공고",
-    href: "/lectures",
-  },
-  {
-    label: "커뮤니티",
-    href: "/community/notice",
-    children: [
-      { label: "공지사항", href: "/community/notice" },
-      { label: "교육일정", href: "/community/schedule" },
-      { label: "강의공고", href: "/lectures" },
-      { label: "교육후기", href: "/community/review" },
-      { label: "교육사진 갤러리", href: "/community/gallery" },
-      { label: "영상갤러리", href: "/community/videos" },
-      { label: "자료실", href: "/community/resources" },
-    ],
-  },
-  {
-    label: "교육문의",
-    href: "/inquiry",
   },
 ];

@@ -3,6 +3,7 @@ import { SubpageHero } from "@/components/layout/SubpageHero";
 import { Award, BarChart3, Scale, Monitor, Handshake, CreditCard } from "lucide-react";
 import Link from "next/link";
 import { ArrowRight } from "lucide-react";
+import { CONTACT_MAILTO } from "@/lib/site";
 
 export const metadata: Metadata = { title: "회원혜택" };
 
@@ -43,9 +44,9 @@ export default function BenefitsPage() {
           <div className="text-center bg-primary rounded-xl p-8 lg:p-12">
             <h3 className="text-xl lg:text-2xl font-bold text-white mb-3">KECA 회원이 되어보세요</h3>
             <p className="text-white/60 text-sm mb-6">전문 교육프로그램, 자격증 과정, 네트워킹 등 다양한 혜택을 누릴 수 있습니다.</p>
-            <Link href="/register" className="inline-flex items-center gap-2 px-6 py-3 bg-accent hover:bg-accent-dark text-white font-semibold rounded-lg transition-colors">
-              회원가입 <ArrowRight size={16} />
-            </Link>
+            <a href={CONTACT_MAILTO} className="inline-flex items-center gap-2 px-6 py-3 bg-accent hover:bg-accent-dark text-white font-semibold rounded-lg transition-colors">
+              가입 문의 <ArrowRight size={16} />
+            </a>
           </div>
         </div>
       </section>

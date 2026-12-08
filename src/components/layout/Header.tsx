@@ -7,7 +7,7 @@ import { Menu, X, ChevronDown } from "lucide-react";
 import { mainNavigation } from "@/lib/navigation";
 import { cn } from "@/lib/utils";
 import { MobileNav } from "./MobileNav";
-import { AuthStatus } from "./AuthStatus";
+import { CERT_URL } from "@/lib/site";
 
 export function Header() {
   const pathname = usePathname();
@@ -136,13 +136,21 @@ export function Header() {
               ))}
             </nav>
 
-            {/* 우측: 인증 상태 + 모바일 버튼 */}
+            {/* 우측: 자격증 발급 링크 + 모바일 버튼 */}
             <div className="flex items-center gap-4">
               <div className={cn(
                 "hidden lg:flex items-center gap-3 text-xs transition-colors duration-300",
                 isTransparent ? "text-white/70" : "text-text-sub"
               )}>
-                <AuthStatus />
+                <a
+                  href={CERT_URL}
+                  className={cn(
+                    "px-4 py-2 rounded-full border font-medium transition-colors",
+                    isTransparent ? "border-white/30 text-white hover:bg-white/10" : "border-primary/20 text-primary hover:bg-primary/5"
+                  )}
+                >
+                  자격증 발급
+                </a>
               </div>
 
               <button

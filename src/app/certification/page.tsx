@@ -2,6 +2,7 @@ import { Metadata } from "next";
 import Link from "next/link";
 import { SubpageHero } from "@/components/layout/SubpageHero";
 import { ArrowRight } from "lucide-react";
+import { CERT_URL } from "@/lib/site";
 
 export const metadata: Metadata = { title: "자격소개" };
 
@@ -101,6 +102,12 @@ export default function CertificationPage() {
             >
               자격증 신청하기 <ArrowRight size={16} />
             </Link>
+            <a
+              href={CERT_URL}
+              className="inline-flex items-center gap-2 px-6 py-3 ml-3 border border-primary/20 text-primary hover:bg-primary/5 font-semibold rounded-lg transition-colors"
+            >
+              자격증 발급받기 <ArrowRight size={16} />
+            </a>
           </div>
         </div>
       </section>

@@ -1,16 +1,13 @@
 import { Metadata } from "next";
 import Link from "next/link";
 import { SubpageHero } from "@/components/layout/SubpageHero";
-import { getPrograms } from "@/lib/supabase/queries";
+import { getPrograms } from "@/lib/content";
 import { Award, GraduationCap, RefreshCw, BookOpen } from "lucide-react";
 
 export const metadata: Metadata = { title: "전문가과정" };
 
-export default async function ExpertPage() {
-  const [certPrograms, expertPrograms] = await Promise.all([
-    getPrograms({ programType: "certification" }),
-    getPrograms({ programType: "expert" }),
-  ]);
+export default function ExpertPage() {
+  const expertPrograms = getPrograms({ programType: "expert" });
 
   // 강사양성 과정 vs 보수교육 분리 (slug 기반)
   const continuingEduSlugs = ["annual-continuing-education", "competency-workshop"];

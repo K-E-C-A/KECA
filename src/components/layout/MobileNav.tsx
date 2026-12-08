@@ -6,7 +6,7 @@ import { useState } from "react";
 import { ChevronDown } from "lucide-react";
 import { mainNavigation } from "@/lib/navigation";
 import { cn } from "@/lib/utils";
-import { MobileAuthStatus } from "./AuthStatus";
+import { CERT_URL } from "@/lib/site";
 
 interface MobileNavProps {
   open: boolean;
@@ -90,9 +90,15 @@ export function MobileNav({ open, onClose }: MobileNavProps) {
             ))}
           </nav>
 
-          {/* 로그인/회원가입 또는 사용자 메뉴 */}
+          {/* 자격증 발급 사이트 */}
           <div className="mt-8 pt-6 border-t border-border space-y-2">
-            <MobileAuthStatus onClose={onClose} />
+            <a
+              href={CERT_URL}
+              onClick={onClose}
+              className="block w-full text-center px-4 py-3 rounded-lg bg-primary text-white text-sm font-semibold"
+            >
+              자격증 발급
+            </a>
           </div>
         </div>
       </div>

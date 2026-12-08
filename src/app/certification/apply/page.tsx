@@ -1,7 +1,7 @@
 import { Metadata } from "next";
-import Link from "next/link";
 import { SubpageHero } from "@/components/layout/SubpageHero";
-import { CreditCard, ArrowRight } from "lucide-react";
+import { Award, ExternalLink } from "lucide-react";
+import { CERT_URL, CONTACT_EMAIL, CONTACT_MAILTO } from "@/lib/site";
 
 export const metadata: Metadata = { title: "자격증 신청안내" };
 
@@ -50,20 +50,20 @@ export default function ApplyPage() {
               </div>
             </div>
             <div className="bg-primary/5 border border-primary/10 rounded-xl p-6">
-              <p className="text-sm text-text-sub">자격증 신청 및 문의는 <strong className="text-text">info@keca.or.kr</strong>로 연락주시기 바랍니다.</p>
+              <p className="text-sm text-text-sub">자격증 신청 및 문의는 <a href={CONTACT_MAILTO} className="font-semibold text-text underline">{CONTACT_EMAIL}</a>로 연락주시기 바랍니다.</p>
             </div>
 
-            {/* 응시료 결제 버튼 */}
+            {/* 자격증 발급: 별도 사이트(cert.keca.ai.kr)에서 한다 */}
             <div className="text-center pt-2">
-              <Link
-                href="/mypage/certification/pay"
+              <a
+                href={CERT_URL}
                 className="inline-flex items-center gap-2 px-8 py-4 bg-amber-500 hover:bg-amber-600 text-white font-semibold rounded-lg transition-colors text-base"
               >
-                <CreditCard size={20} />
-                응시료 결제하기
-                <ArrowRight size={16} />
-              </Link>
-              <p className="text-xs text-text-muted mt-3">* 로그인 후 결제가 가능합니다.</p>
+                <Award size={20} />
+                자격증 발급받기
+                <ExternalLink size={16} />
+              </a>
+              <p className="text-xs text-text-muted mt-3">* 자격을 취득한 분은 자격증 발급 사이트에서 이메일 인증 후 발급을 요청할 수 있습니다.</p>
             </div>
           </div>
         </div>
