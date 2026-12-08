@@ -1,7 +1,7 @@
 import { notFound } from "next/navigation";
 import Link from "next/link";
 import { SubpageHero } from "@/components/layout/SubpageHero";
-import { getPostById } from "@/lib/supabase/queries";
+import { getPostById } from "@/lib/queries";
 import { ArrowLeft, Eye, Calendar, Download } from "lucide-react";
 
 const boardNames: Record<string, string> = {

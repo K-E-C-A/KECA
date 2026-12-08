@@ -1,4 +1,4 @@
-import { getLectureById, getCurrentUser, getApplicationsByUser } from "@/lib/supabase/queries";
+import { getLectureById, getCurrentUser, getApplicationsByUser } from "@/lib/queries";
 import { notFound } from "next/navigation";
 import ApplyModal from "./ApplyModal";
 import LectureCancelButton from "./LectureCancelButton";

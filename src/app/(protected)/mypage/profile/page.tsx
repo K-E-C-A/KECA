@@ -1,5 +1,5 @@
 import { redirect } from "next/navigation";
-import { getCurrentUser } from "@/lib/supabase/queries";
+import { getCurrentUser } from "@/lib/queries";
 import ProfileEditForm from "./ProfileEditForm";
 
 export default async function ProfileEditPage() {

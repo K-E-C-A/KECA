@@ -1,5 +1,5 @@
 import { Suspense } from "react";
-import { getCategories, getPrograms, getAllCategoryImages } from "@/lib/supabase/queries";
+import { getCategories, getPrograms, getAllCategoryImages } from "@/lib/queries";
 import ProgramsContent from "./ProgramsContent";
 
 export default async function ProgramsPage() {

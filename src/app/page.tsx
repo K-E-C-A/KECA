@@ -12,7 +12,7 @@ import {
   ChevronRight,
   ChevronDown,
 } from "lucide-react";
-import { getPostsByBoard, getPrograms, getSchedules, getPartners, getSiteContent } from "@/lib/supabase/queries";
+import { getPostsByBoard, getPrograms, getSchedules, getPartners, getSiteContent } from "@/lib/queries";
 import { ScrollReveal } from "@/components/layout/ScrollReveal";
 import { CounterStats } from "@/components/home/CounterStats";
 import { NewsTabs } from "@/components/home/NewsTabs";

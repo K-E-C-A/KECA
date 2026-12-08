@@ -1,6 +1,6 @@
 import { Metadata } from "next";
 import { SubpageHero } from "@/components/layout/SubpageHero";
-import { getSchedules } from "@/lib/supabase/queries";
+import { getSchedules } from "@/lib/queries";
 import { Calendar, MapPin, Monitor, Clock } from "lucide-react";
 
 export const metadata: Metadata = { title: "교육일정" };

@@ -1,4 +1,4 @@
-import { getCategories, getPrograms } from "@/lib/supabase/queries";
+import { getCategories, getPrograms } from "@/lib/queries";
 import InquiryContent from "./InquiryContent";
 
 export default async function InquiryPage() {

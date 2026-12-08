@@ -2,7 +2,7 @@ import Link from "next/link";
 import { redirect } from "next/navigation";
 import { Metadata } from "next";
 import { SubpageHero } from "@/components/layout/SubpageHero";
-import { getCurrentUser, getInstructorPrograms } from "@/lib/supabase/queries";
+import { getCurrentUser, getInstructorPrograms } from "@/lib/queries";
 import { User, BookOpen, Edit, Eye, EyeOff, ChevronRight } from "lucide-react";
 
 export const metadata: Metadata = { title: "강사 대시보드" };

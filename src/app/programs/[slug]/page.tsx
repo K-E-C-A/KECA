@@ -1,7 +1,7 @@
 import { notFound } from "next/navigation";
 import Link from "next/link";
 import { SubpageHero } from "@/components/layout/SubpageHero";
-import { getProgramBySlug, getProgramInstructors, getProgramImages } from "@/lib/supabase/queries";
+import { getProgramBySlug, getProgramInstructors, getProgramImages } from "@/lib/queries";
 import ImageSlider from "@/components/programs/ImageSlider";
 import { Clock, Users, BookOpen, ArrowRight, CheckCircle, ChevronDown } from "lucide-react";
 

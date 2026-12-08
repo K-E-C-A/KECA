@@ -1,5 +1,5 @@
 import { redirect } from "next/navigation";
-import { getCurrentUser } from "@/lib/supabase/queries";
+import { getCurrentUser } from "@/lib/queries";
 import InstructorProfileForm from "./InstructorProfileForm";
 
 export default async function InstructorProfilePage() {

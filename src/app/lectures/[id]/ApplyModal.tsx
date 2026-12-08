@@ -2,7 +2,7 @@
 
 import { useState, useRef } from "react";
 import { createClient } from "@/lib/supabase/client";
-import { createApplication, updateApplication } from "@/lib/supabase/mutations";
+import { createApplication, updateApplication } from "@/lib/mutations";
 import type { Lecture, Profile } from "@/types";
 import { X, Upload, FileText } from "lucide-react";
 

@@ -1,7 +1,7 @@
 import { notFound } from "next/navigation";
 import Link from "next/link";
 import { SubpageHero } from "@/components/layout/SubpageHero";
-import { getInstructorById, getInstructorPrograms } from "@/lib/supabase/queries";
+import { getInstructorById, getInstructorPrograms } from "@/lib/queries";
 import { BookOpen } from "lucide-react";
 
 export default async function InstructorDetailPage({ params }: { params: Promise<{ id: string }> }) {

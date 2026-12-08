@@ -1,7 +1,7 @@
 import { Metadata } from "next";
 import Link from "next/link";
 import { SubpageHero } from "@/components/layout/SubpageHero";
-import { getPostsByBoard } from "@/lib/supabase/queries";
+import { getPostsByBoard } from "@/lib/queries";
 import { Star, Eye } from "lucide-react";
 
 export const metadata: Metadata = { title: "교육후기" };

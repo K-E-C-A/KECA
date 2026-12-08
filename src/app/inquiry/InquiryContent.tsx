@@ -3,7 +3,7 @@
 import { useState, useTransition, useEffect } from "react";
 import { SubpageHero } from "@/components/layout/SubpageHero";
 import { Send, CheckCircle, MapPin, Mail, Clock } from "lucide-react";
-import { createInquiry } from "@/lib/supabase/mutations";
+import { createInquiry } from "@/lib/mutations";
 import { createClient } from "@/lib/supabase/client";
 import type { Category, Program } from "@/types";
 

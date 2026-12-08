@@ -2,7 +2,7 @@ import Link from "next/link";
 import { redirect } from "next/navigation";
 import { Metadata } from "next";
 import { SubpageHero } from "@/components/layout/SubpageHero";
-import { getCurrentUser, getPaymentsByUser } from "@/lib/supabase/queries";
+import { getCurrentUser, getPaymentsByUser } from "@/lib/queries";
 import { CreditCard, CheckCircle, AlertCircle, Receipt, ArrowRight } from "lucide-react";
 
 export const metadata: Metadata = { title: "협회비 납부" };

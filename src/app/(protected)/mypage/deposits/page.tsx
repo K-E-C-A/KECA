@@ -1,5 +1,5 @@
-import { getCurrentUser, getPaymentsByUser } from "@/lib/supabase/queries";
-import { getApplicationsByUser } from "@/lib/supabase/queries";
+import { getCurrentUser, getPaymentsByUser } from "@/lib/queries";
+import { getApplicationsByUser } from "@/lib/queries";
 import { redirect } from "next/navigation";
 
 export const metadata = { title: "보증금 관리" };

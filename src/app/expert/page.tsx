@@ -1,7 +1,7 @@
 import { Metadata } from "next";
 import Link from "next/link";
 import { SubpageHero } from "@/components/layout/SubpageHero";
-import { getPrograms } from "@/lib/supabase/queries";
+import { getPrograms } from "@/lib/queries";
 import { Award, GraduationCap, RefreshCw, BookOpen } from "lucide-react";
 
 export const metadata: Metadata = { title: "전문가과정" };

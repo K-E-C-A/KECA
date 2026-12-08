@@ -1,5 +1,5 @@
-import { getLectures } from "@/lib/supabase/queries";
-import { getCurrentUser } from "@/lib/supabase/queries";
+import { getLectures } from "@/lib/queries";
+import { getCurrentUser } from "@/lib/queries";
 import Link from "next/link";
 import type { Lecture } from "@/types";
 

@@ -1,4 +1,4 @@
-import { getCurrentUser, getApplicationsByUser } from "@/lib/supabase/queries";
+import { getCurrentUser, getApplicationsByUser } from "@/lib/queries";
 import { redirect } from "next/navigation";
 import Link from "next/link";
 import type { ApplicationStatus } from "@/types";

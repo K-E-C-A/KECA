@@ -1,5 +1,5 @@
-import { getCurrentUser, getApplicationById, getStatusHistory } from "@/lib/supabase/queries";
-import { markApplicationResultRead } from "@/lib/supabase/mutations";
+import { getCurrentUser, getApplicationById, getStatusHistory } from "@/lib/queries";
+import { markApplicationResultRead } from "@/lib/mutations";
 import { redirect, notFound } from "next/navigation";
 import Link from "next/link";
 import type { ApplicationStatus } from "@/types";

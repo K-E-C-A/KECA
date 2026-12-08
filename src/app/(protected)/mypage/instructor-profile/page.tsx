@@ -1,6 +1,6 @@
 import { redirect } from "next/navigation";
 import { Metadata } from "next";
-import { getCurrentUser } from "@/lib/supabase/queries";
+import { getCurrentUser } from "@/lib/queries";
 import InstructorProfileEditForm from "./InstructorProfileEditForm";
 
 export const metadata: Metadata = { title: "강사 프로필 관리" };

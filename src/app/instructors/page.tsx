@@ -1,4 +1,4 @@
-import { getInstructors } from "@/lib/supabase/queries";
+import { getInstructors } from "@/lib/queries";
 import InstructorsContent from "./InstructorsContent";
 
 export default async function InstructorsPage() {

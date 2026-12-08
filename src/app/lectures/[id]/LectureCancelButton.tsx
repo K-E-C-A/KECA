@@ -2,7 +2,7 @@
 
 import { useState } from "react";
 import { useRouter } from "next/navigation";
-import { cancelApplication } from "@/lib/supabase/mutations";
+import { cancelApplication } from "@/lib/mutations";
 import { useToast } from "@/components/layout/Toast";
 import { XCircle } from "lucide-react";
 

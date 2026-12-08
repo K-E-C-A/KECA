@@ -2,7 +2,7 @@ import Link from "next/link";
 import { redirect } from "next/navigation";
 import { Metadata } from "next";
 import { SubpageHero } from "@/components/layout/SubpageHero";
-import { getCurrentUser, getEnrollmentsByUser } from "@/lib/supabase/queries";
+import { getCurrentUser, getEnrollmentsByUser } from "@/lib/queries";
 import { roleLabels, roleBadgeColors } from "@/lib/utils";
 import { User, CreditCard, Edit, ChevronRight, Shield, Calendar, BookOpen, FileText, Wallet, GraduationCap, AlertCircle, Clock, CheckCircle } from "lucide-react";
 import type { ProfileStatus } from "@/types";

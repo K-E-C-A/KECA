@@ -4,7 +4,7 @@ import { useState, useEffect, useRef } from "react";
 import { useRouter } from "next/navigation";
 import { Bell } from "lucide-react";
 import { createClient } from "@/lib/supabase/client";
-import { markNotificationRead, markAllNotificationsRead } from "@/lib/supabase/mutations";
+import { markNotificationRead, markAllNotificationsRead } from "@/lib/mutations";
 import type { Notification } from "@/types";
 
 export function NotificationBell({ userId }: { userId: string }) {

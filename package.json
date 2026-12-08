@@ -4,53 +4,59 @@
   "description": "",
   "main": "index.js",
   "scripts": {
-    "dev": "next dev",
-    "build": "next build",
-    "start": "next start",
-    "lint": "next lint"
+    "dev": "vite dev --port 3000",
+    "build": "vite build",
+    "preview": "wrangler dev --config dist/server/wrangler.json",
+    "deploy": "vinext-cloudflare deploy --config dist/server/wrangler.json",
+    "typecheck": "tsc --noEmit",
+    "test": "node --test test/",
+    "db:migrate:local": "wrangler d1 migrations apply keca-web --local",
+    "db:migrate": "wrangler d1 migrations apply keca-web --remote"
   },
   "repository": {
     "type": "git",
-    "url": "git+https://github.com/minwookpark1971-AIInstructor/KECA.git"
+    "url": "git+https://github.com/K-E-C-A/KECA.git"
   },
   "keywords": [],
   "author": "",
   "license": "ISC",
   "bugs": {
-    "url": "https://github.com/minwookpark1971-AIInstructor/KECA/issues"
+    "url": "https://github.com/K-E-C-A/KECA/issues"
   },
-  "homepage": "https://github.com/minwookpark1971-AIInstructor/KECA#readme",
+  "homepage": "https://keca.ai.kr",
   "private": "true",
   "dependencies": {
     "@eslint/eslintrc": "^3.3.5",
-    "@supabase/ssr": "^0.9.0",
-    "@supabase/supabase-js": "^2.100.1",
     "@tosspayments/tosspayments-sdk": "^2.6.0",
     "cheerio": "^1.2.0",
     "class-variance-authority": "^0.7.1",
     "clsx": "^2.1.1",
-    "cookie": "^1.1.1",
     "lucide-react": "^1.7.0",
     "next": "^16.2.1",
-    "nodemailer": "^8.0.5",
-    "react": "^19.2.4",
-    "react-dom": "^19.2.4",
-    "resend": "^6.9.4",
+    "react": "latest",
+    "react-dom": "latest",
     "solapi": "^5.5.4",
     "tailwind-merge": "^3.5.0",
-    "xlsx": "^0.18.5"
+    "xlsx": "^0.18.5",
+    "vinext": "latest",
+    "react-server-dom-webpack": "latest",
+    "@vinext/cloudflare": "latest"
   },
   "devDependencies": {
     "@tailwindcss/postcss": "^4.2.2",
-    "@types/cookie": "^0.6.0",
     "@types/node": "^25.5.0",
-    "@types/nodemailer": "^8.0.0",
     "@types/react": "^19.2.14",
     "@types/react-dom": "^19.2.3",
     "eslint": "^9.39.4",
     "eslint-config-next": "^16.2.1",
     "postcss": "^8.5.8",
     "tailwindcss": "^4.2.2",
-    "typescript": "^5.9.3"
-  }
+    "typescript": "^5.9.3",
+    "vite": "latest",
+    "@vitejs/plugin-react": "latest",
+    "@vitejs/plugin-rsc": "latest",
+    "@cloudflare/vite-plugin": "1",
+    "wrangler": "latest"
+  },
+  "type": "module"
 }

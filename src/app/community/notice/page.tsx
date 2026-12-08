@@ -1,7 +1,7 @@
 import { Metadata } from "next";
 import Link from "next/link";
 import { SubpageHero } from "@/components/layout/SubpageHero";
-import { getPostsByBoardPaginated, getPostCount } from "@/lib/supabase/queries";
+import { getPostsByBoardPaginated, getPostCount } from "@/lib/queries";
 import { Pagination } from "@/components/layout/Pagination";
 import { Pin, Eye } from "lucide-react";
 import SearchBar from "@/components/layout/SearchBar";

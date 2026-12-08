@@ -3,7 +3,7 @@
 import { useState, useRef } from "react";
 import { useRouter } from "next/navigation";
 import { createClient } from "@/lib/supabase/client";
-import { updateApplicationDocuments, deleteApplicationFile } from "@/lib/supabase/mutations";
+import { updateApplicationDocuments, deleteApplicationFile } from "@/lib/mutations";
 import { useToast } from "@/components/layout/Toast";
 import { FileText, Upload, X, Trash2 } from "lucide-react";
 

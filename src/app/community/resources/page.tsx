@@ -1,6 +1,6 @@
 import { Metadata } from "next";
 import { SubpageHero } from "@/components/layout/SubpageHero";
-import { getPostsByBoard } from "@/lib/supabase/queries";
+import { getPostsByBoard } from "@/lib/queries";
 import { FileText, Download, Eye, Lock } from "lucide-react";
 
 export const metadata: Metadata = { title: "자료실" };
