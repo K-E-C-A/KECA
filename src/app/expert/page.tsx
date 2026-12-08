@@ -1,8 +1,9 @@
 import { Metadata } from "next";
 import Link from "next/link";
+import Image from "next/image";
 import { SubpageHero } from "@/components/layout/SubpageHero";
-import { getPrograms } from "@/lib/content";
-import { Award, GraduationCap, RefreshCw, BookOpen } from "lucide-react";
+import { getProgramBySlug, getPrograms } from "@/lib/content";
+import { Award, GraduationCap, RefreshCw } from "lucide-react";
 
 export const metadata: Metadata = { title: "전문가과정" };
 
@@ -16,7 +17,13 @@ export default function ExpertPage() {
 
   // 자격증 과정: 인공지능(AI)교육전문가만 표시 (고정 항목, /certification 링크)
   const certFixed = [
-    { id: "cert-ai", slug: "__certification__", title: "인공지능(AI)교육전문가", subtitle: "생성형 AI 기반 업무 자동화 설계, 교육 콘텐츠 제작, 데이터 분석 및 AI 활용 교육과정 기획·지도" },
+    {
+      id: "cert-ai",
+      slug: "__certification__",
+      title: "인공지능(AI)교육전문가",
+      subtitle: "생성형 AI 기반 업무 자동화 설계, 교육 콘텐츠 제작, 데이터 분석 및 AI 활용 교육과정 기획·지도",
+      thumbnail_url: getProgramBySlug("ai-edu-expert")?.thumbnail_url,
+    },
   ];
 
   const groups = [
@@ -48,9 +55,16 @@ export default function ExpertPage() {
                   {group.programs.length > 0 ? (
                     <div className="grid sm:grid-cols-2 lg:grid-cols-3 gap-4">
                       {group.programs.map((prog) => (
-                        <Link key={prog.id} href={prog.slug === "__certification__" ? "/certification" : `/programs/${prog.slug}`} className="bg-white border border-border-light rounded-xl p-5 card-hover group">
-                          <h3 className="text-base font-semibold text-text group-hover:text-primary transition-colors mb-1">{prog.title}</h3>
-                          <p className="text-sm text-text-sub">{prog.subtitle || ("description" in prog ? (prog as { description?: string }).description?.slice(0, 50) : "")}</p>
+                        <Link key={prog.id} href={prog.slug === "__certification__" ? "/certification" : `/programs/${prog.slug}`} className="group overflow-hidden rounded-xl border border-border-light bg-white card-hover">
+                          {prog.thumbnail_url && (
+                            <div className="relative aspect-[16/10] overflow-hidden bg-surface">
+                              <Image src={prog.thumbnail_url} alt="" fill className="object-cover group-hover:scale-105 transition-transform duration-300" />
+                            </div>
+                          )}
+                          <div className="p-5">
+                            <h3 className="text-base font-semibold text-text group-hover:text-primary transition-colors mb-1">{prog.title}</h3>
+                            <p className="text-sm text-text-sub">{prog.subtitle || ("description" in prog ? (prog as { description?: string }).description?.slice(0, 50) : "")}</p>
+                          </div>
                         </Link>
                       ))}
                     </div>
