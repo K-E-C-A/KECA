@@ -1,4 +1,4 @@
-# main 에 올라오면 검사 → 빌드 → Cloudflare 배포 (keca.ai.kr). PR 에서는 검사와 빌드만 한다.
+# main 에 올라오면 검사 → 빌드 → Cloudflare 배포 (www.keca.ai.kr). PR 에서는 검사와 빌드만 한다.
 # 필요한 저장소 Secret: CLOUDFLARE_API_TOKEN (IRUM.AI.KR 계정 토큰, Cert-System 과 같은 권한)
 name: Deploy
 

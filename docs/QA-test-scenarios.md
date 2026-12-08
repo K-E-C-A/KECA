@@ -1,6 +1,6 @@
 # KECA 전체 기능 QA 테스트 시나리오
 
-**테스트 대상**: https://keca.ai.kr
+**테스트 대상**: https://www.keca.ai.kr
 **관리자 계정**: admin@keca.or.kr / (비밀번호는 별도 전달)
 **작성일**: 2026-03-28
 

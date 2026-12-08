@@ -9,7 +9,7 @@
     "directory": "./out",
     "binding": "ASSETS",
     "not_found_handling": "404-page",
-    // www → keca.ai.kr 넘기기를 Worker 가 하므로 모든 요청이 Worker 를 먼저 거친다
+    // keca.ai.kr → www 넘기기를 Worker 가 하므로 모든 요청이 Worker 를 먼저 거친다
     "run_worker_first": true
   },
   "observability": { "enabled": true },

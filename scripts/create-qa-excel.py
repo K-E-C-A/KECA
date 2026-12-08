@@ -33,7 +33,7 @@ ws["A1"].alignment = Alignment(horizontal="center", vertical="center")
 ws.row_dimensions[1].height = 35
 
 ws.merge_cells("A2:G2")
-ws["A2"] = "테스트 대상: https://keca.ai.kr  |  관리자: admin@keca.or.kr / (비밀번호는 별도 전달)  |  작성일: 2026-03-28"
+ws["A2"] = "테스트 대상: https://www.keca.ai.kr  |  관리자: admin@keca.or.kr / (비밀번호는 별도 전달)  |  작성일: 2026-03-28"
 ws["A2"].font = Font(name="맑은 고딕", size=9, color="555555")
 ws["A2"].alignment = Alignment(horizontal="center")
 

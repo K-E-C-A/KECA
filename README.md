@@ -1,6 +1,6 @@
 # KECA 홈페이지
 
-한국교육컨설팅협회(KECA) 소개 사이트입니다. 주소는 https://keca.ai.kr 이고, `www.keca.ai.kr` 로 들어오면 `keca.ai.kr` 로 넘깁니다.
+한국교육컨설팅협회(KECA) 소개 사이트입니다. 주소는 https://www.keca.ai.kr 이고, `keca.ai.kr` 로 들어오면 `www.keca.ai.kr` 로 넘깁니다.
 
 지금은 1단계입니다. 협회 소개, 교육프로그램 소개, 자격제도 안내만 있고 DB 와 로그인이 없습니다. 회원가입, 결제, 관리자 같은 기능은 빼 두었고 `Documents/` 에 다시 넣는 방법을 적어 두었습니다.
 
@@ -24,7 +24,7 @@
 
 ## 구조
 
-Next.js 16 을 정적 사이트로 빌드하고(`out/`), Cloudflare Worker 가 그 파일을 그대로 내보냅니다. 서버에서 도는 코드는 `www` 주소를 넘기는 몇 줄뿐입니다.
+Next.js 16 을 정적 사이트로 빌드하고(`out/`), Cloudflare Worker 가 그 파일을 그대로 내보냅니다. 서버에서 도는 코드는 `keca.ai.kr` 을 `www` 로 넘기는 몇 줄뿐입니다.
 
 ```
 src/app/            화면 (App Router)
@@ -33,7 +33,7 @@ src/data/programs.ts  교육프로그램과 분류 데이터. 내용을 고치�
 src/lib/content.ts  위 데이터를 화면에 넘기는 함수
 src/lib/site.ts     사이트 주소, 자격증 발급 주소, 문의 메일
 src/lib/navigation.ts  메뉴
-worker/index.js     Worker (www → keca.ai.kr)
+worker/index.js     Worker (keca.ai.kr → www.keca.ai.kr)
 public/_headers     보안 응답 헤더
 wrangler.jsonc      Cloudflare 배포 설정
 test/               Worker 테스트
