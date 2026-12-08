@@ -1,9 +1,10 @@
 import type { Metadata } from "next";
 import "./globals.css";
+import { SITE_URL } from "@/lib/site";
 import { ConditionalLayout } from "@/components/layout/ConditionalLayout";
-import { ToastProvider } from "@/components/layout/Toast";
 
 export const metadata: Metadata = {
+  metadataBase: new URL(SITE_URL),
   title: {
     default: "KECA - 한국교육컨설팅협회",
     template: "%s | KECA 한국교육컨설팅협회",
@@ -43,12 +44,10 @@ export default function RootLayout({
         />
       </head>
       <body className="min-h-screen bg-white antialiased">
-        <ToastProvider>
-          <a href="#main-content" className="sr-only focus:not-sr-only focus:absolute focus:top-2 focus:left-2 focus:z-[200] focus:bg-primary focus:text-white focus:px-4 focus:py-2 focus:rounded-lg focus:text-sm">
-            본문으로 건너뛰기
-          </a>
-          <ConditionalLayout>{children}</ConditionalLayout>
-        </ToastProvider>
+        <a href="#main-content" className="sr-only focus:not-sr-only focus:absolute focus:top-2 focus:left-2 focus:z-[200] focus:bg-primary focus:text-white focus:px-4 focus:py-2 focus:rounded-lg focus:text-sm">
+          본문으로 건너뛰기
+        </a>
+        <ConditionalLayout>{children}</ConditionalLayout>
       </body>
     </html>
   );

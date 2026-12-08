@@ -12,10 +12,10 @@ import {
   ChevronRight,
   ChevronDown,
 } from "lucide-react";
-import { getPostsByBoard, getPrograms, getSchedules, getPartners, getSiteContent } from "@/lib/supabase/queries";
+import { getPrograms } from "@/lib/content";
+import { CERT_URL, CONTACT_MAILTO } from "@/lib/site";
 import { ScrollReveal } from "@/components/layout/ScrollReveal";
 import { CounterStats } from "@/components/home/CounterStats";
-import { NewsTabs } from "@/components/home/NewsTabs";
 
 const catCardStyles: Record<string, { gradient: string; icon: typeof Cpu }> = {
   "ai-edutech": { gradient: "from-[#1B2A4A] to-[#2E5090]", icon: Cpu },
@@ -34,7 +34,7 @@ const categories = [
   { label: "직무역량 강화", desc: "실무 중심의 직무역량 개발 프로그램", icon: Target, href: "/programs?category=competency" },
   { label: "법정의무교육", desc: "법정 필수 이수 교육과정 제공", icon: Shield, href: "/programs?category=mandatory" },
   { label: "전문가과정", desc: "자격증·전문가 양성 심화과정", icon: Award, href: "/expert" },
-  { label: "강사진", desc: "검증된 전문 강사진 소개", icon: GraduationCap, href: "/instructors" },
+  { label: "자격소개", desc: "인공지능(AI)교육전문가 자격 안내", icon: GraduationCap, href: "/certification" },
 ];
 
 const stats = [
@@ -44,41 +44,17 @@ const stats = [
   { value: "98%", label: "교육 만족도" },
 ];
 
-export default async function HomePage() {
-  const [notices, reviews, featuredPrograms, schedules, partners, heroImageUrl] = await Promise.all([
-    getPostsByBoard("notice", 4),
-    getPostsByBoard("review", 3),
-    getPrograms({ featured: true, limit: 3 }),
-    getSchedules(),
-    getPartners(),
-    getSiteContent("hero_image_url") as Promise<string | null>,
-  ]);
-
-  const upcomingSchedules = schedules
-    .filter((s) => new Date(s.start_date) >= new Date())
-    .slice(0, 3);
-
-  const hasNewsContent = notices.length > 0 || reviews.length > 0 || upcomingSchedules.length > 0;
+export default function HomePage() {
+  const featuredPrograms = getPrograms({ featured: true, limit: 3 });
 
   return (
     <>
       {/* ===== 히어로 — 풀스크린 ===== */}
       <section
-        className={`relative min-h-[100vh] flex items-center overflow-hidden -mt-20 ${heroImageUrl ? "" : "hero-gradient"}`}
+        className="relative min-h-[100vh] flex items-center overflow-hidden -mt-20 hero-gradient"
         aria-label="메인 배너"
       >
-        {/* 배경: 업로드 이미지 또는 그라디언트 */}
-        {heroImageUrl ? (
-          <>
-            <div
-              className="absolute inset-0 bg-cover bg-center bg-no-repeat"
-              style={{ backgroundImage: `url(${heroImageUrl})` }}
-            />
-            <div className="absolute inset-0 bg-gradient-to-r from-[#1B2A4A]/90 via-[#1B2A4A]/75 to-[#1B2A4A]/50" />
-          </>
-        ) : (
-          <div className="hero-glow" />
-        )}
+        <div className="hero-glow" />
         <div className="absolute inset-0 bg-[url('data:image/svg+xml,%3Csvg%20width%3D%2260%22%20height%3D%2260%22%20viewBox%3D%220%200%2060%2060%22%20xmlns%3D%22http%3A//www.w3.org/2000/svg%22%3E%3Cg%20fill%3D%22none%22%3E%3Cg%20fill%3D%22%23ffffff%22%20fill-opacity%3D%220.03%22%3E%3Cpath%20d%3D%22M36%2034v-4h-2v4h-4v2h4v4h2v-4h4v-2h-4zm0-30V0h-2v4h-4v2h4v4h2V6h4V4h-4zM6%2034v-4H4v4H0v2h4v4h2v-4h4v-2H6zM6%204V0H4v4H0v2h4v4h2V6h4V4H6z%22/%3E%3C/g%3E%3C/g%3E%3C/svg%3E')]" />
         <div className="container-custom relative z-10 pt-20">
           <div className="max-w-3xl">
@@ -101,9 +77,9 @@ export default async function HomePage() {
               <Link href="/programs" className="btn-primary">
                 교육프로그램 <ArrowRight size={16} />
               </Link>
-              <Link href="/inquiry" className="btn-secondary !border-white/20 !text-white hover:!bg-white/10">
+              <a href={CONTACT_MAILTO} className="btn-secondary !border-white/20 !text-white hover:!bg-white/10">
                 교육문의
-              </Link>
+              </a>
             </div>
           </div>
         </div>
@@ -236,50 +212,6 @@ export default async function HomePage() {
         </section>
       )}
 
-      {/* ===== 뉴스 & 일정 — 탭 UI ===== */}
-      {hasNewsContent && (
-        <section className="py-20 lg:py-28 bg-surface">
-          <div className="container-custom">
-            <ScrollReveal>
-              <div className="text-center mb-14">
-                <p className="section-label">News & Events</p>
-                <h2 className="section-title">소식 & 일정</h2>
-              </div>
-              <NewsTabs
-                notices={notices}
-                reviews={reviews}
-                upcomingSchedules={upcomingSchedules}
-              />
-            </ScrollReveal>
-          </div>
-        </section>
-      )}
-
-      {/* ===== 파트너 ===== */}
-      {partners.length > 0 && (
-        <section className="py-16">
-          <div className="container-custom">
-            <ScrollReveal>
-              <div className="text-center mb-10">
-                <p className="section-label">Partners</p>
-                <h2 className="text-2xl font-bold text-text tracking-tight">함께하는 파트너</h2>
-              </div>
-              <div className="flex flex-wrap items-center justify-center gap-8 lg:gap-12">
-                {partners.map((p) => (
-                  <div key={p.id} className="text-center">
-                    {p.logo_url ? (
-                      <img src={p.logo_url} alt={p.name} className="h-10 object-contain grayscale hover:grayscale-0 transition-all opacity-60 hover:opacity-100" />
-                    ) : (
-                      <span className="text-sm text-text-muted font-medium">{p.name}</span>
-                    )}
-                  </div>
-                ))}
-              </div>
-            </ScrollReveal>
-          </div>
-        </section>
-      )}
-
       {/* ===== CTA ===== */}
       <section className="py-24 lg:py-32 bg-primary relative overflow-hidden">
         <div className="absolute inset-0 bg-[url('data:image/svg+xml,%3Csvg%20width%3D%2260%22%20height%3D%2260%22%20viewBox%3D%220%200%2060%2060%22%20xmlns%3D%22http%3A//www.w3.org/2000/svg%22%3E%3Cg%20fill%3D%22none%22%3E%3Cg%20fill%3D%22%23ffffff%22%20fill-opacity%3D%220.02%22%3E%3Cpath%20d%3D%22M36%2034v-4h-2v4h-4v2h4v4h2v-4h4v-2h-4zm0-30V0h-2v4h-4v2h4v4h2V6h4V4h-4zM6%2034v-4H4v4H0v2h4v4h2v-4h4v-2H6zM6%204V0H4v4H0v2h4v4h2V6h4V4H6z%22/%3E%3C/g%3E%3C/g%3E%3C/svg%3E')]" />
@@ -290,12 +222,12 @@ export default async function HomePage() {
               교육의 미래를 함께 만들어가세요
             </h2>
             <p className="text-white/40 mb-10 max-w-lg mx-auto text-sm leading-relaxed">
-              KECA 회원이 되시면 전문 교육프로그램, 자격증 과정, 네트워킹 등 다양한 혜택을 누릴 수 있습니다.
+              전문 교육프로그램과 자격 과정으로 교육 전문가의 길을 함께합니다. 취득한 자격증은 온라인으로 발급받을 수 있습니다.
             </p>
             <div className="flex flex-wrap justify-center gap-4">
-              <Link href="/register" className="btn-primary !bg-accent hover:!bg-accent-dark">
-                회원가입 <ArrowRight size={16} />
-              </Link>
+              <a href={CERT_URL} className="btn-primary !bg-accent hover:!bg-accent-dark">
+                자격증 발급 <ArrowRight size={16} />
+              </a>
               <Link href="/about/benefits" className="btn-secondary !border-white/20 !text-white hover:!bg-white/10">
                 회원혜택 보기
               </Link>

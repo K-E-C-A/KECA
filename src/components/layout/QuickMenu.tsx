@@ -1,31 +1,13 @@
 "use client";
 
 import { useState, useEffect, useCallback } from "react";
-import Link from "next/link";
-import { MessageCircle, Play, FileText, ArrowUp, Plus, X } from "lucide-react";
+import { Mail, Award, ArrowUp, Plus, X } from "lucide-react";
+import { CERT_URL, CONTACT_MAILTO } from "@/lib/site";
 import { cn } from "@/lib/utils";
 
 const quickItems = [
-  {
-    label: "교육문의",
-    href: "/inquiry",
-    icon: FileText,
-    color: "bg-primary hover:bg-primary-dark",
-  },
-  {
-    label: "카카오",
-    href: "#",
-    icon: MessageCircle,
-    color: "bg-primary hover:bg-primary-dark",
-    external: true,
-  },
-  {
-    label: "유튜브",
-    href: "#",
-    icon: Play,
-    color: "bg-primary hover:bg-primary-dark",
-    external: true,
-  },
+  { label: "교육문의", href: CONTACT_MAILTO, icon: Mail, color: "bg-primary hover:bg-primary-dark" },
+  { label: "자격증 발급", href: CERT_URL, icon: Award, color: "bg-primary hover:bg-primary-dark" },
 ];
 
 export function QuickMenu() {
@@ -74,7 +56,6 @@ export function QuickMenu() {
         {/* Speed Dial 아이템 */}
         {quickItems.map((item, i) => {
           const Icon = item.icon;
-          const Component = item.external ? "a" : Link;
           return (
             <div
               key={item.label}
@@ -92,9 +73,8 @@ export function QuickMenu() {
               )}>
                 {item.label}
               </span>
-              <Component
+              <a
                 href={item.href}
-                {...(item.external ? { target: "_blank", rel: "noopener noreferrer" } : {})}
                 className={cn(
                   "flex items-center justify-center w-11 h-11 rounded-full text-white shadow-lg transition-all",
                   item.color
@@ -103,7 +83,7 @@ export function QuickMenu() {
                 aria-label={item.label}
               >
                 <Icon size={18} />
-              </Component>
+              </a>
             </div>
           );
         })}

@@ -1,16 +1,15 @@
 import Link from "next/link";
 import { Mail, MapPin } from "lucide-react";
+import { CERT_URL, CONTACT_EMAIL, CONTACT_MAILTO } from "@/lib/site";
 
 const siteLinks = [
   { label: "협회소개", href: "/about" },
   { label: "교육프로그램", href: "/programs" },
   { label: "전문가과정", href: "/expert" },
   { label: "자격소개", href: "/certification" },
-  { label: "강사진", href: "/instructors" },
-  { label: "교육문의", href: "/inquiry" },
-  { label: "공지사항", href: "/community/notice" },
-  { label: "교육일정", href: "/community/schedule" },
-  { label: "교육후기", href: "/community/review" },
+  { label: "온라인 자격시험", href: "/certification/online-exam" },
+  { label: "자격증 발급", href: CERT_URL },
+  { label: "오시는길", href: "/about/location" },
 ];
 
 export function Footer() {
@@ -59,7 +58,7 @@ export function Footer() {
               </li>
               <li className="flex items-start gap-3 text-sm text-white/60">
                 <Mail size={15} className="mt-0.5 shrink-0 text-accent" />
-                info@keca.or.kr
+                <a href={CONTACT_MAILTO} className="hover:text-white transition-colors">{CONTACT_EMAIL}</a>
               </li>
             </ul>
           </div>

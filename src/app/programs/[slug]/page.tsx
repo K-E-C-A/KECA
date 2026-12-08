@@ -1,20 +1,24 @@
 import { notFound } from "next/navigation";
 import Link from "next/link";
 import { SubpageHero } from "@/components/layout/SubpageHero";
-import { getProgramBySlug, getProgramInstructors, getProgramImages } from "@/lib/supabase/queries";
-import ImageSlider from "@/components/programs/ImageSlider";
+import { getProgramBySlug, getPrograms } from "@/lib/content";
+import { CONTACT_MAILTO } from "@/lib/site";
 import { Clock, Users, BookOpen, ArrowRight, CheckCircle, ChevronDown } from "lucide-react";
+
+/** 정적 사이트라 프로그램마다 화면을 미리 만들어 둔다 */
+export const generateStaticParams = () => getPrograms().map((p) => ({ slug: p.slug }));
+export const dynamicParams = false;
+
+export async function generateMetadata({ params }: { params: Promise<{ slug: string }> }) {
+  const program = getProgramBySlug((await params).slug);
+  return program ? { title: program.title, description: program.subtitle ?? program.description } : {};
+}
 
 export default async function ProgramDetailPage({ params }: { params: Promise<{ slug: string }> }) {
   const { slug } = await params;
-  const program = await getProgramBySlug(slug);
+  const program = getProgramBySlug(slug);
   if (!program) notFound();
-
-  const category = (program as unknown as Record<string, unknown>).categories as { id: string; name: string; slug: string } | null;
-  const [instructors, images] = await Promise.all([
-    getProgramInstructors(program.id),
-    getProgramImages(program.id),
-  ]);
+  const category = program.category;
 
   return (
     <>
@@ -59,14 +63,6 @@ export default async function ProgramDetailPage({ params }: { params: Promise<{ 
                 </div>
               </div>
             </div>
-
-            {/* 과정소개 이미지 슬라이드 */}
-            {images.length > 0 && (
-              <div className="mb-10">
-                <h2 className="text-xl font-bold text-text mb-4">과정 소개</h2>
-                <ImageSlider images={images} />
-              </div>
-            )}
 
             {/* 과정 설명 */}
             {program.description && (
@@ -134,34 +130,16 @@ export default async function ProgramDetailPage({ params }: { params: Promise<{ 
               </div>
             )}
 
-            {/* 담당 강사진 */}
-            <div className="mb-10">
-              <h2 className="text-xl font-bold text-text mb-4">담당 강사진</h2>
-              <div className="grid sm:grid-cols-3 gap-4">
-                {instructors.slice(0, 2).map((inst) => (
-                  <Link key={inst.id} href={`/instructors/${inst.id}`} className="flex items-center gap-3 p-4 bg-surface rounded-xl hover:bg-surface-dark transition-colors">
-                    <div className="w-12 h-12 rounded-full bg-primary/10 flex items-center justify-center text-primary font-bold">
-                      {inst.name[0]}
-                    </div>
-                    <div>
-                      <p className="text-sm font-medium text-text">{inst.name}</p>
-                      <p className="text-xs text-text-muted">{inst.specialties?.slice(0, 2).join(" · ")}</p>
-                    </div>
-                  </Link>
-                ))}
-              </div>
-            </div>
-
             {/* CTA */}
             <div className="bg-primary rounded-xl p-8 text-center">
               <h3 className="text-lg font-bold text-white mb-2">이 교육이 필요하신가요?</h3>
               <p className="text-white/60 text-sm mb-5">맞춤 교육 프로그램을 제안해드립니다.</p>
-              <Link
-                href="/inquiry"
+              <a
+                href={CONTACT_MAILTO}
                 className="inline-flex items-center gap-2 px-6 py-3 bg-white hover:bg-white/90 text-primary font-semibold rounded-lg transition-colors"
               >
                 교육 문의하기 <ArrowRight size={16} />
-              </Link>
+              </a>
             </div>
           </div>
         </div>

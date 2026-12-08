@@ -53,9 +53,9 @@ tmpclaude-*
 *API Key*.txt
 *키*.txt
 
-# cloudflare / vinext
+# cloudflare
 .wrangler/
-/dist/
 
 # agent state
 .omc/
+

@@ -1,9 +1,11 @@
 import type { MetadataRoute } from "next";
+import { getPrograms } from "@/lib/content";
+import { SITE_URL } from "@/lib/site";
 
-const BASE_URL = process.env.NEXT_PUBLIC_SITE_URL || "https://keca.ai.kr";
+export const dynamic = "force-static";
 
 export default function sitemap(): MetadataRoute.Sitemap {
-  const staticPages = [
+  const pages = [
     "/",
     "/about",
     "/about/vision",
@@ -18,22 +20,13 @@ export default function sitemap(): MetadataRoute.Sitemap {
     "/certification/standards",
     "/certification/apply",
     "/certification/graduates",
-    "/instructors",
-    "/community/notice",
-    "/community/schedule",
-    "/community/review",
-    "/community/gallery",
-    "/community/videos",
-    "/community/resources",
-    "/inquiry",
-    "/login",
-    "/register",
+    "/certification/online-exam",
+    ...getPrograms().map((p) => `/programs/${p.slug}`),
   ];
 
-  return staticPages.map((path) => ({
-    url: `${BASE_URL}${path}`,
-    lastModified: new Date(),
-    changeFrequency: path === "/" ? "daily" : "weekly",
+  return pages.map((path) => ({
+    url: `${SITE_URL}${path}`,
+    changeFrequency: "weekly",
     priority: path === "/" ? 1 : path.split("/").length <= 2 ? 0.8 : 0.6,
   }));
 }

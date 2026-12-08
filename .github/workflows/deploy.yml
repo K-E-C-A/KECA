@@ -1,0 +1,42 @@
+# main 에 올라오면 검사 → 빌드 → Cloudflare 배포 (keca.ai.kr). PR 에서는 검사와 빌드만 한다.
+# 필요한 저장소 Secret: CLOUDFLARE_API_TOKEN (IRUM.AI.KR 계정 토큰, Cert-System 과 같은 권한)
+name: Deploy
+
+on:
+  push:
+    branches: [main]
+  pull_request:
+  workflow_dispatch:
+
+concurrency:
+  group: deploy-${{ github.ref }}
+  cancel-in-progress: false
+
+jobs:
+  deploy:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 24
+          cache: npm
+
+      - name: 의존성 설치
+        run: npm ci
+
+      - name: 검사 (린트, 타입, 단위 테스트)
+        run: |
+          npm run lint
+          npm run typecheck
+          npm test
+
+      - name: 빌드 (정적 사이트 out/)
+        run: npm run build
+
+      - name: 배포
+        if: github.event_name != 'pull_request'
+        run: npx wrangler deploy
+        env:
+          CLOUDFLARE_API_TOKEN: ${{ secrets.CLOUDFLARE_API_TOKEN }}
