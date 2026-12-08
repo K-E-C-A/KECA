@@ -12,13 +12,13 @@ export function SubpageHero({ title, subtitle, breadcrumb }: SubpageHeroProps) {
       <div className="container-custom relative z-10">
         {/* 브레드크럼 — "/" 구분자 */}
         {breadcrumb && (
-          <nav className="flex items-center gap-2 text-xs text-white/50 mb-6 tracking-wide">
+          <nav aria-label="현재 위치" className="mb-6 flex flex-wrap items-center gap-x-2 gap-y-1 text-xs tracking-wide text-white/70">
             <Link href="/" className="hover:text-white/80 transition-colors">
               홈
             </Link>
             {breadcrumb.map((item, idx) => (
-              <span key={idx} className="flex items-center gap-2">
-                <span>/</span>
+              <span key={idx} className="flex max-w-full items-center gap-2 break-keep wrap-anywhere">
+                <span aria-hidden="true">/</span>
                 {item.href ? (
                   <Link href={item.href} className="hover:text-white/80 transition-colors">
                     {item.label}

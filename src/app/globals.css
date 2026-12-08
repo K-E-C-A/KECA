@@ -298,8 +298,8 @@ body {
   position: absolute;
   inset: 0;
   background:
-    linear-gradient(to bottom, rgb(17 29 53 / 85%), transparent 32%),
-    linear-gradient(to bottom, transparent 30%, rgb(17 29 53 / 85%) 65%, var(--color-primary-dark));
+    linear-gradient(to bottom, rgb(17 29 53 / 90%), rgb(17 29 53 / 72%) 15%, transparent 35%),
+    linear-gradient(to bottom, transparent 26%, rgb(17 29 53 / 94%) 56%, var(--color-primary-dark));
 }
 
 @media (min-width: 768px) {
