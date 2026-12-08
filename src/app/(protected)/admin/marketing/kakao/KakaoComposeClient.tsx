@@ -377,7 +377,7 @@ export default function KakaoComposeClient({ templates }: Props) {
       setTemplateButtonUrls({});
     }
     // 템플릿 본문 + 버튼 URL에서 모두 변수 추출 → 변수명 분류
-    // 버튼 URL에도 #{변수}가 있을 수 있음 (예: https://keca.vercel.app/apply/#{code})
+    // 버튼 URL에도 #{변수}가 있을 수 있음 (예: https://keca.ai.kr/apply/#{code})
     const bodyVars = getRawVarNames(template.body);
     const buttonVars = (template.kakao_buttons || []).flatMap((b) => [
       ...(b.linkMo ? getRawVarNames(b.linkMo) : []),
@@ -1036,7 +1036,7 @@ export default function KakaoComposeClient({ templates }: Props) {
                     {(() => {
                       const tpl = templates.find((t) => t.id === selectedTemplateId);
                       const bodyVars = getRawVarNames(message);
-                      // 버튼 URL에만 있는 변수도 포함 (예: https://keca.vercel.app/apply/#{code})
+                      // 버튼 URL에만 있는 변수도 포함 (예: https://keca.ai.kr/apply/#{code})
                       const buttonVars = (tpl?.kakao_buttons || []).flatMap((b) => [
                         ...(b.linkMo ? getRawVarNames(b.linkMo) : []),
                         ...(b.linkPc ? getRawVarNames(b.linkPc) : []),
@@ -1089,7 +1089,7 @@ export default function KakaoComposeClient({ templates }: Props) {
                                 신청 링크 입력 (자체 도메인 단축 URL로 자동 변환)
                               </p>
                               <p className="text-[11px] text-purple-600">
-                                입력한 URL은 발송 직전 keca.vercel.app/apply/{`{code}`} 형태의 단축 링크로
+                                입력한 URL은 발송 직전 keca.ai.kr/apply/{`{code}`} 형태의 단축 링크로
                                 치환되어 카카오톡 수신자에게 전달됩니다.
                               </p>
                               {redirectVars.map((varName) => (
