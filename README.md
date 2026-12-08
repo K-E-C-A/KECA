@@ -77,18 +77,11 @@ npm run build
 
 Worker 에 넣는 secret 은 없습니다.
 
-## 도메인 연결
+## 도메인
 
-처음 한 번만 합니다. 배포된 `keca-web` Worker 가 workers.dev 주소에서 정상인지 확인한 뒤, `wrangler.jsonc` 맨 아래의 `routes` 주석을 풀고 `main` 에 올립니다.
+`keca.ai.kr` 과 `www.keca.ai.kr` 이 Worker 의 Custom Domain 으로 연결돼 있습니다. 설정은 `wrangler.jsonc` 의 `routes` 에 있고, 배포할 때 Cloudflare 가 두 주소의 DNS 레코드와 인증서를 관리합니다.
 
-```jsonc
-"routes": [
-  { "pattern": "keca.ai.kr", "custom_domain": true },
-  { "pattern": "www.keca.ai.kr", "custom_domain": true }
-]
-```
-
-Cloudflare 가 두 주소의 DNS 레코드와 인증서를 만듭니다. keca.ai.kr 의 메일 레코드(MX, SPF, DKIM, DMARC, `cf-bounce`, `mail`, `autodiscover`, `autoconfig`)는 건드리지 않습니다.
+keca.ai.kr 의 메일 레코드(MX, SPF, DKIM, DMARC, `cf-bounce`, `mail`, `autodiscover`, `autoconfig`)는 건드리지 않습니다.
 
 ## 비밀값 주의
 
